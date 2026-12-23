@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login | HK Cleaning</title>
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 flex items-center justify-center min-h-screen px-4">
+    <div class="bg-white p-8 rounded-2xl shadow-xl max-w-sm w-full">
+        <h2 class="text-2xl font-bold text-slate-800 text-center">✨ HK Cleaning CRM</h2>
+        <p class="text-slate-500 text-xs text-center mt-1">Enter your password to view bookings</p>
+        
+        {% if error %}
+        <div class="bg-red-100 text-red-700 text-xs p-3 rounded-lg mt-4 text-center">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" class="mt-6 space-y-4">
+            <input type="password" name="password" placeholder="Admin Password" required class="w-full border border-slate-300 rounded-lg p-3">
+            <button type="submit" class="w-full bg-sky-700 hover:bg-sky-800 text-white font-bold py-3 rounded-lg">Login</button>
+        </form>
+    </div>
+</body>
+</html>
