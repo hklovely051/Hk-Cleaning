@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HK Cleaning | Whitehorse Home Cleaning</title>
+    <script src="https://tailwindcss.com"></script>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="font-bold text-xl text-sky-700">✨ HK Cleaning</div>
+            <a href="#book" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">Book Now</a>
+        </div>
+    </nav>
+
+    <header class="bg-gradient-to-br from-sky-700 to-sky-900 text-white py-16 px-4 text-center">
+        <div class="max-w-3xl mx-auto">
+            <span class="bg-sky-600/50 text-sky-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide">Serving Whitehorse, Yukon</span>
+            <h1 class="text-3xl md:text-5xl font-bold mt-4 leading-tight">Sparkle Clean Homes in Whitehorse — Without Lifting a Finger.</h1>
+            <p class="text-sky-100 mt-4 text-base md:text-lg">Reliable, insured, and eco-friendly residential cleaning. Get an instant quote and book your clean in 60 seconds.</p>
+            <a href="#book" class="inline-block mt-8 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition">Get Instant Quote</a>
+        </div>
+    </header>
+
+    <section class="max-w-5xl mx-auto px-4 py-12 grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+            <div class="text-2xl mb-2">🛡️</div>
+            <h3 class="font-bold text-lg">100% Satisfaction</h3>
+            <p class="text-slate-600 text-sm mt-1">Not happy with a spot? We’ll come back and re-clean it for free.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+            <div class="text-2xl mb-2">🌿</div>
+            <h3 class="font-bold text-lg">Eco & Pet Friendly</h3>
+            <p class="text-slate-600 text-sm mt-1">Safe cleaning supplies for your kids, pets, and Yukon's environment.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+            <div class="text-2xl mb-2">💳</div>
+            <h3 class="font-bold text-lg">Pay After Cleaning</h3>
+            <p class="text-slate-600 text-sm mt-1">No upfront deposit. Pay easily via Interac e-Transfer once finished.</p>
+        </div>
+    </section>
+
+    <section id="book" class="max-w-3xl mx-auto px-4 pb-20">
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8">
+            <h2 class="text-2xl font-bold text-center text-slate-800">Instant Price Calculator & Booking</h2>
+            <p class="text-center text-slate-500 text-sm mt-1">Select your home details below to see your exact flat-rate price.</p>
+
+            <form id="bookingForm" class="mt-6 space-y-5">
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Cleaning Type</label>
+                    <select id="service_type" onchange="calculatePrice()" class="w-full border border-slate-300 rounded-lg p-3 bg-white">
+                        <option value="Standard Clean">Standard Home Cleaning (Base $80)</option>
+                        <option value="Deep Clean">Deep Cleaning (+$50)</option>
+                        <option value="Move-Out Clean">Move-In / Move-Out Cleaning (+$80)</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Bedrooms ($20 each)</label>
+                        <select id="bedrooms" onchange="calculatePrice()" class="w-full border border-slate-300 rounded-lg p-3 bg-white">
+                            <option value="1">1 Bedroom</option>
+                            <option value="2" selected>2 Bedrooms</option>
+                            <option value="3">3 Bedrooms</option>
+                            <option value="4">4 Bedrooms</option>
+                            <option value="5">5+ Bedrooms</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Bathrooms ($25 each)</label>
+                        <select id="bathrooms" onchange="calculatePrice()" class="w-full border border-slate-300 rounded-lg p-3 bg-white">
+                            <option value="1" selected>1 Bathroom</option>
+                            <option value="2">2 Bathrooms</option>
+                            <option value="3">3 Bathrooms</option>
+                            <option value="4">4+ Bathrooms</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-1">How Often?</label>
+                    <select id="frequency" onchange="calculatePrice()" class="w-full border border-slate-300 rounded-lg p-3 bg-white">
+                        <option value="One-Time">One-Time Cleaning</option>
+                        <option value="Bi-Weekly">Bi-Weekly (Save 10%)</option>
+                        <option value="Weekly">Weekly (Save 15%)</option>
+                    </select>
+                </div>
+
+                <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 flex justify-between items-center">
+                    <div>
+                        <span class="text-xs uppercase font-bold text-sky-700">Estimated Total (CAD)</span>
+                        <p class="text-xs text-slate-500">Pay via e-Transfer after service</p>
+                    </div>
+                    <div class="text-3xl font-bold text-sky-800">$<span id="displayPrice">145</span></div>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Full Name *</label>
+                        <input type="text" id="customer_name" required placeholder="John Smith" class="w-full border border-slate-300 rounded-lg p-3">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Phone Number (Whitehorse/Yukon) *</label>
+                        <input type="tel" id="phone" required placeholder="(867) 555-0199" class="w-full border border-slate-300 rounded-lg p-3">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Home Address in Whitehorse *</label>
+                    <input type="text" id="address" required placeholder="e.g., 120 Copper Ridge Pl, Whitehorse, YT" class="w-full border border-slate-300 rounded-lg p-3">
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Preferred Date *</label>
+                        <input type="date" id="booking_date" required class="w-full border border-slate-300 rounded-lg p-3">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Preferred Time *</label>
+                        <select id="time_slot" class="w-full border border-slate-300 rounded-lg p-3 bg-white">
+                            <option value="Morning (9:00 AM)">Morning (9:00 AM)</option>
+                            <option value="Afternoon (1:00 PM)">Afternoon (1:00 PM)</option>
+                            <option value="Evening (4:30 PM)">Evening (4:30 PM)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Special Notes (Pets, Entry Code, etc.)</label>
+                    <textarea id="notes" rows="2" placeholder="e.g., Friendly dog inside, side door code is 1234" class="w-full border border-slate-300 rounded-lg p-3"></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl text-lg shadow transition">
+                    Confirm Booking
+                </button>
+            </form>
+
+            <div id="successBox" class="hidden mt-6 bg-emerald-50 border border-emerald-300 text-emerald-800 p-6 rounded-xl text-center">
+                <div class="text-4xl mb-2">✅</div>
+                <h3 class="font-bold text-xl">Booking Confirmed!</h3>
+                <p class="text-sm mt-2">Thank you! HK Cleaning has received your request and will text/call you shortly to confirm.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center text-slate-400 text-xs py-6">
+        © 2026 HK Cleaning Services • Whitehorse, YT • <a href="/login" class="underline">Staff Login</a>
+    </footer>
+
+    <script>
+        let currentPrice = 145;
+
+        function calculatePrice() {
+            const service = document.getElementById("service_type").value;
+            const beds = parseInt(document.getElementById("bedrooms").value);
+            const baths = parseInt(document.getElementById("bathrooms").value);
+            const freq = document.getElementById("frequency").value;
+
+            let price = 80 + (beds * 20) + (baths * 25);
+
+            if (service === "Deep Clean") price += 50;
+            if (service === "Move-Out Clean") price += 80;
+
+
+
+            if (freq === "Bi-Weekly") price = Math.round(price * 0.90);
+            if (freq === "Weekly") price = Math.round(price * 0.85);
+
+            currentPrice = price;
+            document.getElementById("displayPrice").innerText = currentPrice;
+        }
+
+        document.getElementById("bookingForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById("submitBtn");
+            btn.innerText = "Booking...";
+            btn.disabled = true;
+
+            const payload = {
+                customer_name: document.getElementById("customer_name").value,
+                phone: document.getElementById("phone").value,
+                address: document.getElementById("address").value,
+                service_type: document.getElementById("service_type").value,
+                bedrooms: document.getElementById("bedrooms").value,
+                bathrooms: document.getElementById("bathrooms").value,
+                frequency: document.getElementById("frequency").value,
+                booking_date: document.getElementById("booking_date").value,
+                time_slot: document.getElementById("time_slot").value,
+                notes: document.getElementById("notes").value,
+                total_price: currentPrice
+            };
+
+            const res = await fetch("/api/book", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                document.getElementById("bookingForm").classList.add("hidden");
+                document.getElementById("successBox").classList.remove("hidden");
+            } else {
+                alert("Error saving booking: " + data.error);
+                btn.innerText = "Confirm Booking";
+                btn.disabled = false;
+            }
+        });
+
+        calculatePrice();
+    </script>
+</body>
+</html>
+
+          
